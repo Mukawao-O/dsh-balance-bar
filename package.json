@@ -1,0 +1,48 @@
+{
+  "name": "dsh-balance-bar",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "DSH Balance Bar: shows the current model provider's account balance, session cumulative cost, and current model pricing rules in the composer area.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cost.js",
+    "prices.js",
+    "deepseek-official-prices.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "license": "MIT",
+  "author": "Mukawao-O",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mukawao-O/dsh-balance-bar.git"
+  },
+  "homepage": "https://github.com/Mukawao-O/dsh-balance-bar#readme",
+  "bugs": {
+    "url": "https://github.com/Mukawao-O/dsh-balance-bar/issues"
+  }
+}
