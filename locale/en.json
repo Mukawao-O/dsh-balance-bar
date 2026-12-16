@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Balance Bar",
+    "description": "Shows the current model provider's account balance, session cumulative cost, and current model pricing rules below the composer; supports the Qianwen AI Platform (qianwenaiapi) and the DeepSeek official API (deepseek-official)."
+  }
+}

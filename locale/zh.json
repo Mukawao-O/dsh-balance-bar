@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH 余额项目栏",
+    "description": "在输入框下方显示当前模型供应商的账户余额、本会话累计消费和当前模型计价规则；支持千问AI平台（qianwenaiapi）和 DeepSeek 官方 API（deepseek-official）。"
+  }
+}
