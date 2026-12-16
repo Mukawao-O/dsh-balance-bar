@@ -1,5 +1,5 @@
 {
-  "name": "dsh-balance-bar",
+  "name": "dsh-balance-project-bar",
   "version": "1.0.0",
   "type": "module",
   "description": "DSH Balance Bar: shows the current model provider's account balance, session cumulative cost, and current model pricing rules in the composer area.",

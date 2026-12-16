@@ -1,5 +1,5 @@
 /**
- * Session cost projection for dsh-balance-bar.
+ * Session cost projection for dsh-balance-project-bar.
  *
  * Estimates spend from the usage reported by model calls in one session log.
  * Each call is priced with the price table of the provider that served it:
@@ -314,7 +314,7 @@ function validState(value) {
 
 const costStateSchema = {
   parse(value) {
-    if (!validState(value)) throw new Error('dshBalanceBarCost: invalid state')
+    if (!validState(value)) throw new Error('dshBalanceProjectBarCost: invalid state')
     return value
   },
 }
@@ -326,7 +326,7 @@ const costViewSchema = {
       || typeof value.unpriced !== 'boolean'
       || !(value.provider === null || typeof value.provider === 'string')
       || !(value.model === null || typeof value.model === 'string')) {
-      throw new Error('dshBalanceBarCost: invalid view')
+      throw new Error('dshBalanceProjectBarCost: invalid view')
     }
     return value
   },
@@ -334,7 +334,7 @@ const costViewSchema = {
 
 /** Session projection that estimates the current conversation's spend. */
 export const costProjectionDefinition = {
-  key: 'dshBalanceBarCost',
+  key: 'dshBalanceProjectBarCost',
   stateVersion: 3,
   stateSchema: costStateSchema,
   init: () => initialState(),

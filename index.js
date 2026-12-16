@@ -1,5 +1,5 @@
 /**
- * Host half of dsh-balance-bar.
+ * Host half of dsh-balance-project-bar.
  *
  * Reads the account balance of the current model provider:
  * - qianwenaiapi: official Qianwen AI Platform CLI (management login).
@@ -377,7 +377,7 @@ export async function apply(ctx) {
 
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact',
-    path: '/dsh-balance-bar/balance',
+    path: '/dsh-balance-project-bar/balance',
     auth: 'required',
     async handler(req, res) {
       if (req.method !== 'GET') {
@@ -403,11 +403,11 @@ export async function apply(ctx) {
       })
       res.end(body)
     },
-  }), 'dsh-balance-bar: balance route')
+  }), 'dsh-balance-project-bar: balance route')
 
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact',
-    path: '/dsh-balance-bar/pricing',
+    path: '/dsh-balance-project-bar/pricing',
     auth: 'required',
     async handler(req, res) {
       if (req.method !== 'GET') {
@@ -444,7 +444,7 @@ export async function apply(ctx) {
       })
       res.end(body)
     },
-  }), 'dsh-balance-bar: pricing route')
+  }), 'dsh-balance-project-bar: pricing route')
 
   // A newly installed plugin registers its projection after the client may
   // already have received its session baseline. Until the next session event
@@ -452,7 +452,7 @@ export async function apply(ctx) {
   // client hydrate that value immediately instead of waiting for an event.
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact',
-    path: '/dsh-balance-bar/cost',
+    path: '/dsh-balance-project-bar/cost',
     auth: 'required',
     async handler(req, res) {
       if (req.method !== 'GET') {
@@ -489,5 +489,5 @@ export async function apply(ctx) {
       })
       res.end(body)
     },
-  }), 'dsh-balance-bar: cost route')
+  }), 'dsh-balance-project-bar: cost route')
 }

@@ -1,11 +1,11 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-balance-bar',
+  id: 'dsh-balance-project-bar',
   factory(require) {
     const React = require('react')
     const ReactDOM = require('react-dom')
     const createPortal = ReactDOM.createPortal ?? (ReactDOM.default && ReactDOM.default.createPortal)
     const h = React.createElement
-    const NS = 'dsh-balance-bar'
+    const NS = 'dsh-balance-project-bar'
     const QIANWEN_PROVIDER = 'qianwenaiapi'
     const OFFICIAL_PROVIDERS = new Set(['deepseek-official', 'deepseek-account'])
 
@@ -18,7 +18,7 @@ window.__ModuleLoader__.load({
       if (provider) params.set('provider', provider)
       if (force) params.set('force', '1')
       const query = params.toString()
-      return `/dsh-balance-bar/balance${query ? `?${query}` : ''}`
+      return `/dsh-balance-project-bar/balance${query ? `?${query}` : ''}`
     }
 
     function pricingUrl(provider, model) {
@@ -26,7 +26,7 @@ window.__ModuleLoader__.load({
       if (provider) params.set('provider', provider)
       if (model) params.set('model', model)
       const query = params.toString()
-      return `/dsh-balance-bar/pricing${query ? `?${query}` : ''}`
+      return `/dsh-balance-project-bar/pricing${query ? `?${query}` : ''}`
     }
 
     const CSS = `
@@ -300,7 +300,7 @@ window.__ModuleLoader__.load({
 
     function BalancePill({ useProjection, sessionId, t }) {
       const usage = useProjection('tokenUsage')
-      const projectedCost = useProjection('dshBalanceBarCost')
+      const projectedCost = useProjection('dshBalanceProjectBarCost')
       const [costFallback, setCostFallback] = React.useState(null)
       const fallbackCost = costFallback !== null
         && costFallback.sessionId === sessionId
@@ -474,7 +474,7 @@ window.__ModuleLoader__.load({
         }
         let cancelled = false
         const controller = new AbortController()
-        fetch(`/dsh-balance-bar/cost?sessionId=${encodeURIComponent(sessionId)}`, {
+        fetch(`/dsh-balance-project-bar/cost?sessionId=${encodeURIComponent(sessionId)}`, {
           cache: 'no-store',
           headers: { accept: 'application/json' },
           signal: controller.signal,
@@ -1017,10 +1017,10 @@ window.__ModuleLoader__.load({
             refreshing: 'Refreshing…',
             calculating: 'Calculating…',
           },
-        }), 'dsh-balance-bar: locale')
+        }), 'dsh-balance-project-bar: locale')
         ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
           name: 'conversation.composer.dock',
-          id: 'dsh-balance-bar',
+          id: 'dsh-balance-project-bar',
           order: 2,
           locale: NS,
         }, BalancePill))
