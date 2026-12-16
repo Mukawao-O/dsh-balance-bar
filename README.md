@@ -26,32 +26,21 @@
 
 ### 安装
 
-插件仓库：<https://github.com/Mukawao-O/dsh-balance-bar>
+**中国大陆推荐（Gitee 镜像）**：<https://gitee.com/mukawa-lin/dsh-balance-bar>
 
-**npm 包名**：`dsh-balance-project-bar`（GitHub 仓库名仍是 `dsh-balance-bar`）
-
-中国大陆网络推荐通过 npm 安装，不需要访问 GitHub：
+GitHub：<https://github.com/Mukawao-O/dsh-balance-bar>（Gitee 仓库是它的镜像；能访问 GitHub 时也可以直接安装 GitHub 仓库）。
 
 1. 打开 DSH 的 **Plugins（插件）** 页面。
 2. 点击 **Add plugin（添加插件）**。
-3. 填入包名：
+3. 填入 Gitee 仓库地址：
    ```text
-   dsh-balance-project-bar
+   https://gitee.com/mukawa-lin/dsh-balance-bar
    ```
-4. 安装源选择 **中国大陆镜像源（npmmirror）**（或 npm 官方源）。
-5. 安装并启用；如果页面仍显示旧的客户端代码，刷新一次 DSH 页面。
+4. 安装并启用；如果页面仍显示旧的客户端代码，刷新一次 DSH 页面。
 
-能访问 GitHub 时，也可以直接使用 Git 仓库安装：
+本插件目前**不发布到 npm**，请不要在 DSH 中只填 npm 包名安装。npm 上的 `dsh-balance-bar` 是其他作者的另一个插件，与本项目无关；`dsh-balance-project-bar` 只是 `package.json` 中的包标识，也尚未发布到 npm。
 
-1. 在 **Add plugin** 中填入：
-   ```text
-   https://github.com/Mukawao-O/dsh-balance-bar
-   ```
-2. 安装并启用。
-
-> 注意：npm 上已有一个名为 `dsh-balance-bar` 的**其他插件**（作者 fegnze），不要用 `dsh-balance-bar` 作为本项目的 npm 包名。本项目发布到 npm 的包名是 **`dsh-balance-project-bar`**。
-
-仓库根目录就是 DSH 插件包（`package.json`、`cordis.patch.yml` 和客户端文件都在根目录），不需要构建步骤，也没有额外的 npm 依赖。如果之前装过旧版本（如 `@local/deepseek-balance` 或从 GitHub 安装的 `dsh-balance-bar`），请先在 Plugins 页面移除旧版本，再安装新包，避免出现两个余额药丸。
+仓库根目录就是 DSH 插件包（`package.json`、`cordis.patch.yml` 和客户端文件都在根目录），不需要构建步骤，也没有额外的 npm 依赖。如果之前装过旧版本（如 `@local/deepseek-balance` 或早期从 GitHub 安装的 `dsh-balance-bar`），请先在 Plugins 页面移除旧版本，再安装新包，避免出现两个余额药丸。
 
 ### 添加非官方 API（以阿里云 / 千问AI平台为例）并显示余额
 
@@ -176,30 +165,19 @@ qianwen benefit coupon --all --status active --type voucher --format json
 
 ### Install
 
-Repository: <https://github.com/Mukawao-O/dsh-balance-bar>
+**Recommended in mainland China (Gitee mirror)**: <https://gitee.com/mukawa-lin/dsh-balance-bar>
 
-**npm package name**: `dsh-balance-project-bar` (the GitHub repository remains `dsh-balance-bar`).
-
-In mainland China, install from npm; GitHub is not required:
+GitHub: <https://github.com/Mukawao-O/dsh-balance-bar> (the Gitee repository mirrors it; install directly from GitHub when GitHub is reachable).
 
 1. Open the **Plugins** page in DSH.
 2. Click **Add plugin**.
-3. Enter the package name:
+3. Enter the Gitee repository address:
    ```text
-   dsh-balance-project-bar
+   https://gitee.com/mukawa-lin/dsh-balance-bar
    ```
-4. Select the **Mainland China mirror** (npmmirror) install source, or the official npm registry.
-5. Install and enable it; refresh the DSH page if the old client code remains.
+4. Install and enable it; refresh the DSH page if the old client code remains.
 
-If GitHub is reachable, the Git repository install still works:
-
-1. Enter the repository address in **Add plugin**:
-   ```text
-   https://github.com/Mukawao-O/dsh-balance-bar
-   ```
-2. Install and enable it.
-
-> Note: the npm package `dsh-balance-bar` is a **different plugin** by another author (fegnze). Do not use that name for this project. The npm package name for this project is **`dsh-balance-project-bar`**.
+This plugin is **not published to npm**. Do not install it by a bare npm package name. The npm package `dsh-balance-bar` is a **different plugin** by another author (fegnze) and is unrelated to this project; `dsh-balance-project-bar` is only the package identifier in `package.json` and is not published to npm either.
 
 The repository root is the DSH plugin package (`package.json`, `cordis.patch.yml`, and the client file are at the root). There is no build step and there are no extra npm dependencies. If an old copy is installed (for example `@local/deepseek-balance` or the earlier GitHub-installed `dsh-balance-bar`), remove it in the Plugins page before installing the new package so you do not end up with two balance pills.
 
