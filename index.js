@@ -338,7 +338,7 @@ function resolveModelSelection(ctx, requestedProvider, requestedModel) {
 }
 
 export async function apply(ctx) {
-  await ctx.sessionProjections.register(costProjectionDefinition)
+  const costHandle = await ctx.sessionProjections.register(costProjectionDefinition)
 
   const caches = new Map()
   const inflights = new Map()
@@ -445,4 +445,49 @@ export async function apply(ctx) {
       res.end(body)
     },
   }), 'dsh-balance-bar: pricing route')
+
+  // A newly installed plugin registers its projection after the client may
+  // already have received its session baseline. Until the next session event
+  // publishes that unit, the client has no cost value. This route lets the
+  // client hydrate that value immediately instead of waiting for an event.
+  ctx.effect(() => ctx.webServer.register({
+    kind: 'exact',
+    path: '/dsh-balance-bar/cost',
+    auth: 'required',
+    async handler(req, res) {
+      if (req.method !== 'GET') {
+        res.writeHead(405, { allow: 'GET' })
+        res.end()
+        return
+      }
+      let payload
+      try {
+        const url = new URL(req.url ?? '/', 'http://127.0.0.1')
+        const sessionId = url.searchParams.get('sessionId')
+        const sessions = ctx.get('sessions')
+        const session = typeof sessionId === 'string' && sessionId.length > 0
+          && sessions && typeof sessions.get === 'function'
+          ? sessions.get(sessionId)
+          : undefined
+        if (!session) {
+          payload = { ok: false, error: 'session-unavailable' }
+        } else {
+          const state = costHandle.stateOf(session)
+          const view = costProjectionDefinition.wire.viewSchema.parse(
+            costProjectionDefinition.wire.view(state),
+          )
+          payload = { ok: true, view }
+        }
+      } catch {
+        payload = { ok: false, error: 'internal' }
+      }
+      const body = JSON.stringify(payload)
+      res.writeHead(200, {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'no-store',
+        'content-length': Buffer.byteLength(body),
+      })
+      res.end(body)
+    },
+  }), 'dsh-balance-bar: cost route')
 }

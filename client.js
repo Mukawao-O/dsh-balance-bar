@@ -298,9 +298,17 @@ window.__ModuleLoader__.load({
       return { open, setOpen, rootRef, triggerRef, panelRef, anchorName, panelId }
     }
 
-    function BalancePill({ useProjection, t }) {
+    function BalancePill({ useProjection, sessionId, t }) {
       const usage = useProjection('tokenUsage')
-      const cost = useProjection('dshBalanceBarCost')
+      const projectedCost = useProjection('dshBalanceBarCost')
+      const [costFallback, setCostFallback] = React.useState(null)
+      const fallbackCost = costFallback !== null
+        && costFallback.sessionId === sessionId
+        ? costFallback.view
+        : undefined
+      const cost = projectedCost !== undefined && projectedCost !== null
+        ? projectedCost
+        : (fallbackCost ?? null)
       const modelSelection = useProjection('modelSelection')
       const costProvider = cost !== null
         && typeof cost === 'object'
@@ -454,6 +462,39 @@ window.__ModuleLoader__.load({
           cancelled = true
         }
       }, [currentProvider, currentModel])
+
+      // A plugin installed after a session opened registers its projection
+      // after that client's baseline. Hydrate the current cost once from the
+      // Host instead of leaving “计算中…” until the next session event.
+      React.useEffect(() => {
+        if (!sessionId
+          || (projectedCost !== undefined && projectedCost !== null)
+          || usage === undefined) {
+          return undefined
+        }
+        let cancelled = false
+        const controller = new AbortController()
+        fetch(`/dsh-balance-bar/cost?sessionId=${encodeURIComponent(sessionId)}`, {
+          cache: 'no-store',
+          headers: { accept: 'application/json' },
+          signal: controller.signal,
+        })
+          .then((response) => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`)
+            return response.json()
+          })
+          .then((payload) => {
+            if (cancelled) return
+            if (payload && payload.ok && payload.view && typeof payload.view === 'object') {
+              setCostFallback({ sessionId, view: payload.view })
+            }
+          })
+          .catch(() => {})
+        return () => {
+          cancelled = true
+          controller.abort()
+        }
+      }, [sessionId, projectedCost, usage])
 
       const onRefresh = () => {
         if (state.refreshing) return
