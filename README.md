@@ -40,6 +40,15 @@ GitHub：<https://github.com/Mukawao-O/dsh-balance-bar>（Gitee 仓库是它的�
 
 > Gitee 地址末尾的 `.git` 不能省略：DSH 把不带 `.git` 的 Gitee 地址当作 tarball 下载会失败。GitHub 地址则可以直接用 `https://github.com/Mukawao-O/dsh-balance-bar`。
 
+如果安装时报 `git ls-remote failed` 或 `'git' 不是内部或外部命令`，说明这台电脑没有安装 Git，而 DSH 的 Git 安装依赖本机的 `git` 命令。这时可以：
+
+- 安装 Git for Windows（安装时勾选把 Git 加入 PATH），完全退出并重启 DSH 后再试上面的 Gitee 地址；
+- 或者不安装 Git，直接用 tarball 安装：
+  ```text
+  https://gitee.com/mukawa-lin/dsh-balance-bar/raw/main/dsh-balance-project-bar-1.0.0.tgz
+  ```
+  在 **Add plugin** 中填入这个 `.tgz` 地址即可。它下载的是打包好的 1.0.0 版本，不需要 `git`；升级时需要换用新版本地址。
+
 本插件目前**不发布到 npm**，请不要在 DSH 中只填 npm 包名安装。npm 上的 `dsh-balance-bar` 是其他作者的另一个插件，与本项目无关；`dsh-balance-project-bar` 只是 `package.json` 中的包标识，也尚未发布到 npm。
 
 仓库根目录就是 DSH 插件包（`package.json`、`cordis.patch.yml` 和客户端文件都在根目录），不需要构建步骤，也没有额外的 npm 依赖。如果之前装过旧版本（如 `@local/deepseek-balance` 或早期从 GitHub 安装的 `dsh-balance-bar`），请先在 Plugins 页面移除旧版本，再安装新包，避免出现两个余额药丸。
@@ -180,6 +189,15 @@ GitHub: <https://github.com/Mukawao-O/dsh-balance-bar> (the Gitee repository mir
 4. Install and enable it; refresh the DSH page if the old client code remains.
 
 > The `.git` suffix on the Gitee address is required: DSH treats a Gitee URL without it as a tarball download and the install fails. The GitHub URL `https://github.com/Mukawao-O/dsh-balance-bar` works as-is.
+
+If installation reports `git ls-remote failed` or `'git' is not recognized`, this computer has no Git, and DSH's Git install depends on the local `git` command. You can either:
+
+- Install Git for Windows (select the option to add Git to PATH), fully quit and restart DSH, then retry the Gitee address above; or
+- Skip Git and install from the tarball:
+  ```text
+  https://gitee.com/mukawa-lin/dsh-balance-bar/raw/main/dsh-balance-project-bar-1.0.0.tgz
+  ```
+  Enter this `.tgz` address in **Add plugin**. It downloads the packaged 1.0.0 version and does not need `git`; use a newer address when upgrading.
 
 This plugin is **not published to npm**. Do not install it by a bare npm package name. The npm package `dsh-balance-bar` is a **different plugin** by another author (fegnze) and is unrelated to this project; `dsh-balance-project-bar` is only the package identifier in `package.json` and is not published to npm either.
 

@@ -1,6 +1,7 @@
 node_modules/
 .plugin-manager/
 *.tgz
+!dsh-balance-project-bar-*.tgz
 *.zip
 *.log
 .DS_Store
