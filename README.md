@@ -34,9 +34,11 @@ GitHub：<https://github.com/Mukawao-O/dsh-balance-bar>（Gitee 仓库是它的�
 2. 点击 **Add plugin（添加插件）**。
 3. 填入 Gitee 仓库地址：
    ```text
-   https://gitee.com/mukawa-lin/dsh-balance-bar
+   https://gitee.com/mukawa-lin/dsh-balance-bar.git
    ```
 4. 安装并启用；如果页面仍显示旧的客户端代码，刷新一次 DSH 页面。
+
+> Gitee 地址末尾的 `.git` 不能省略：DSH 把不带 `.git` 的 Gitee 地址当作 tarball 下载会失败。GitHub 地址则可以直接用 `https://github.com/Mukawao-O/dsh-balance-bar`。
 
 本插件目前**不发布到 npm**，请不要在 DSH 中只填 npm 包名安装。npm 上的 `dsh-balance-bar` 是其他作者的另一个插件，与本项目无关；`dsh-balance-project-bar` 只是 `package.json` 中的包标识，也尚未发布到 npm。
 
@@ -173,9 +175,11 @@ GitHub: <https://github.com/Mukawao-O/dsh-balance-bar> (the Gitee repository mir
 2. Click **Add plugin**.
 3. Enter the Gitee repository address:
    ```text
-   https://gitee.com/mukawa-lin/dsh-balance-bar
+   https://gitee.com/mukawa-lin/dsh-balance-bar.git
    ```
 4. Install and enable it; refresh the DSH page if the old client code remains.
+
+> The `.git` suffix on the Gitee address is required: DSH treats a Gitee URL without it as a tarball download and the install fails. The GitHub URL `https://github.com/Mukawao-O/dsh-balance-bar` works as-is.
 
 This plugin is **not published to npm**. Do not install it by a bare npm package name. The npm package `dsh-balance-bar` is a **different plugin** by another author (fegnze) and is unrelated to this project; `dsh-balance-project-bar` is only the package identifier in `package.json` and is not published to npm either.
 
